@@ -75,6 +75,12 @@ CREATE TABLE
             ELSE 'premium'
             END AS label
             FROM books;
+    SELECT trim(name) || ' ' || phone FROM customers ;
+    SELECT COUNT(DISTINCT publisherId) FROM books;
+    SELECT COUNT(*) AS total, COUNT(*) - COUNT(email) AS noEmail,  COUNT(*) - COUNT(phone) AS noPhone;
+    SELECT bookId, SUM(quantity * unitPrice) AS revenue FROM salesLines GROUP BY bookId;
+    SELECT productId, COUNT(*) FROM books GROUP BY productId ORDER BY COUNT(*) DESC;
+    EXTRACT(YEAR FROM publishedAt) DATE '2024-09-10' publishedAt
     -- this is how SQL read the queries in this order : FROM , WHERE , ORDER BY, LIMIT, SELECT
     DELETE title FROM book WHERE usernameId = 3; -- delete one line 
     DELETE FROM books; -- delete all the columns line by line
