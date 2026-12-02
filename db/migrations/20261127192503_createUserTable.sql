@@ -26,7 +26,7 @@ CREATE TABLE
         id INTEGER PRIMARY KEY,
         title VARCHAR(40),
         userId UUID NOT NULL,
-        FOREIGN KEY (userId) REFERENCES users (id)
+        FOREIGN KEY (userId) REFERENCES users (id) ON DELETE CASCADE;
     )
 CREATE TABLE
     projectMember (
@@ -65,8 +65,22 @@ CREATE TABLE
     SELECT price WHERE publishedId IN (0, 1); -- IN method
     SELECT book WHERE title LIKE '%maps%'; -- it search just for the miniscule letters 
     SELECT bookm EHERE title ILIKE '%MAPS%' -- it ignores the majuscule and the manuscule 
-    SELECT title FROM book WHERE barcode = 
-
+    SELECT title FROM book WHERE barcode = NULL; -- the sql doseont fid the null row to you beciase he compares the null row in the table with the null in the query and the null = null gives unkown 
+    SELECT titel FROM book WHERE barcode IS NULL;
+    SELECT price FROM book DESC limit 3 OFFSET 9;
+    SELECT title, price 
+        CASE 
+            WHEN price > 12 THEN 'budget'
+            WHEN price < 20 THEN 'standart'
+            ELSE 'premium'
+            END AS label
+            FROM books;
+    -- this is how SQL read the queries in this order : FROM , WHERE , ORDER BY, LIMIT, SELECT
+    DELETE title FROM book WHERE usernameId = 3; -- delete one line 
+    DELETE FROM books; -- delete all the columns line by line
+    TRUNCATE books; -- delete all the content in one step
+    -- we cannot truncate the table that have relation  with other table
+    DROP TABLE books --remove the table itself 
 INSERT INTO
     bluberry (detailes)
 VALUES
@@ -78,6 +92,7 @@ VALUES
         "notifications": true
     }'
     )
+
     -- migrate:down
 DROP TYPE IF EXISTS memberRole;
 
