@@ -38,4 +38,13 @@ CREATE TABLE userRoles(
     roleId UUID REFERENCES roles(id),
     PRIMARY KEY (userID, rolesId)
 );
+
+
+-- self references is contain the id of anohter row in the same table
+
+CREATE TABLE categories(
+    id UUID gen_random_uuid(),
+    name TEXT NOT NULL,
+    parentId UUID REFERENCES categories(id)
+)
 -- migrate:down
