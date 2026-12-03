@@ -98,7 +98,21 @@ VALUES
         "notifications": true
     }'
     )
-
+    CREATE TABLE
+    customers (
+        id INTEGER PRIMARY KEY,
+        title VARCHAR(40),
+        userId UUID NOT NULL,
+        FOREIGN KEY (userId) REFERENCES sales (id) ON DELETE CASCADE;
+    )
+    CREATE TABLE
+    sales (
+        id INTEGER PRIMARY KEY,
+        title VARCHAR(40),
+        userId UUID NOT NULL,
+    )
+    SELECT c.username, s.salesId FROM customers LEFT JOIN sales ON c.userId = s.id;
+    SELECT users.username, posts.title FROM users CROSS JOIN posts;
     -- migrate:down
 DROP TYPE IF EXISTS memberRole;
 
