@@ -18,9 +18,24 @@ CREATE TABLE usersProfiles(
     bio TEXT
     userId UUID UNIQUE REFERENCES users(id)
 );
+--one to many  
 CREATE posts (
     id UUID gen_random_uuid(),
     title TEXT,
     userId UUID REFERENCES users(id)
 )
+
+
+--many to many 
+
+CREATE TABLE roles(
+    id UUID gen_random_uuid(),
+    roleName TEXT
+)
+
+CREATE TABLE userRoles(
+    userID UUID REFERENCES users(id),
+    roleId UUID REFERENCES roles(id),
+    PRIMARY KEY (userID, rolesId)
+);
 -- migrate:down
